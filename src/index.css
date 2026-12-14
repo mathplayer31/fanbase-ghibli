@@ -178,29 +178,55 @@ nav a:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
 
 .gift { position: relative; display: block; }
-/* Ruban : bande rouge bordee de deux liserés dores */
+/* Ruban : chaque bande est faite de deux moities (deux calques de fond) qui s'ecartent au survol */
 .gift::before,
 .gift::after {
   content: '';
   position: absolute;
-  background: linear-gradient(90deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
-  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.6));
+  transition: background-position 0.6s ease-in 0.15s;
 }
-.gift::before { top: 0; bottom: 0; left: 50%; width: 20px; margin-left: -10px; }
+.gift::before {
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 20px;
+  margin-left: -10px;
+  --bande: linear-gradient(90deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
+  background-image: var(--bande), var(--bande);
+  background-size: 100% 50%;
+  background-position: 0 0, 0 100%;
+}
 .gift::after {
   left: 0;
   right: 0;
   top: 32%;
   height: 20px;
   margin-top: -10px;
-  background: linear-gradient(180deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
+  --bande: linear-gradient(180deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
+  background-image: var(--bande), var(--bande);
+  background-size: 50% 100%;
+  background-position: 0 0, 100% 0;
 }
+/* Ouverture : avec une taille de 50 %, -100 % et 200 % sortent chaque moitie du cadre */
+.card a:hover .gift::before,
+.card a:focus-visible .gift::before { background-position: 0 -100%, 0 200%; }
+.card a:hover .gift::after,
+.card a:focus-visible .gift::after { background-position: -100% 0, 200% 0; }
 
 .bow {
   position: absolute;
   left: 50%;
   top: 32%;
   z-index: 2;
+  transition: transform 0.5s ease-in, opacity 0.5s ease-in;
+}
+/* Le noeud se defait et s'envole en premier */
+.card a:hover .bow,
+.card a:focus-visible .bow {
+  transform: translateY(-160px) rotate(35deg) scale(0.5);
+  opacity: 0;
 }
 /* Deux boucles inclinees de part et d'autre du noeud */
 .bow::before,
@@ -266,5 +292,5 @@ nav a:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 
 @media (prefers-reduced-motion: reduce) {
   body::before, body::after, header::after { animation: none; }
-  .card a { transition: none; }
+  .card a, .gift::before, .gift::after, .bow { transition: none; }
 }
