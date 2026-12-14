@@ -4,10 +4,10 @@ import { NavLink } from 'react-router-dom'
 export default function Navbar() {
   return (
     <header>
-      <nav aria-label="Navigation principale">
+      <nav aria-label="Main navigation">
         <span className="logo">FanBase Ghibli</span>
         <ul>
-          <li><NavLink to="/" end>Accueil</NavLink></li>
+          <li><NavLink to="/" end>Home</NavLink></li>
           <li><NavLink to="/films">Films</NavLink></li>
         </ul>
       </nav>

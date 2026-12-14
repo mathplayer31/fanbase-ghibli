@@ -18,8 +18,8 @@ export default function Films() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <p role="status">Chargement des films...</p>
-  if (error) return <p role="alert">Erreur : {error}</p>
+  if (loading) return <p role="status">Loading films...</p>
+  if (error) return <p role="alert">Error: {error}</p>
 
   const directors = [...new Set(films.map((f) => f.director))].sort()
 
@@ -38,34 +38,37 @@ export default function Films() {
       <h1>Films</h1>
 
       <form className="filters" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="search">Rechercher un titre</label>
+        <label htmlFor="search">Search by title</label>
         <input id="search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} />
 
-        <label htmlFor="director">Réalisateur</label>
+        <label htmlFor="director">Director</label>
         <select id="director" value={director} onChange={(e) => setDirector(e.target.value)}>
-          <option value="">Tous</option>
+          <option value="">All</option>
           {directors.map((d) => <option key={d} value={d}>{d}</option>)}
         </select>
 
-        <label htmlFor="sort">Trier par</label>
+        <label htmlFor="sort">Sort by</label>
         <select id="sort" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="year-asc">Année (ancien d'abord)</option>
-          <option value="year-desc">Année (récent d'abord)</option>
-          <option value="score-desc">Note Rotten Tomatoes</option>
-          <option value="title">Titre (A-Z)</option>
+          <option value="year-asc">Year (oldest first)</option>
+          <option value="year-desc">Year (newest first)</option>
+          <option value="score-desc">Rotten Tomatoes score</option>
+          <option value="title">Title (A-Z)</option>
         </select>
       </form>
 
       <p aria-live="polite">{visible.length} film(s)</p>
 
       {visible.length === 0 ? (
-        <p>Aucun film ne correspond.</p>
+        <p>No film matches your search.</p>
       ) : (
         <ul className="grid">
           {visible.map((film) => (
             <li key={film.id} className="card">
               <Link to={`/films/${film.id}`}>
-                <img src={film.image} alt="" loading="lazy" />
+                <span className="gift">
+                  <img src={film.image} alt="" loading="lazy" />
+                  <span className="bow" aria-hidden="true"><span className="knot" /></span>
+                </span>
                 <h2>{film.title}</h2>
                 <p>{film.release_date} · {film.director}</p>
               </Link>

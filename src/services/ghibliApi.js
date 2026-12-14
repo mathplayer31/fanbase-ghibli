@@ -4,8 +4,8 @@ export class NotFoundError extends Error {}
 
 async function request(path) {
   const res = await fetch(BASE_URL + path)
-  if (res.status === 404) throw new NotFoundError('Element introuvable')
-  if (!res.ok) throw new Error(`Erreur HTTP ${res.status}`)
+  if (res.status === 404) throw new NotFoundError('Not found')
+  if (!res.ok) throw new Error(`HTTP error ${res.status}`)
   return res.json()
 }
 

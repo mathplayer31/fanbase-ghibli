@@ -1,27 +1,270 @@
+/* Theme Noel : rouge, vert, or, neige, sucre d'orge et guirlande */
+:root {
+  --rouge: #b3001b;
+  --rouge-fonce: #7a0012;
+  --vert: #0b5d2a;
+  --vert-fonce: #063d1b;
+  --or: #f5c542;
+  --neige: #fffdf7;
+  --titre: 'Mountains of Christmas', Georgia, serif;
+}
+
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #f6f8f7; color: #1d2b2a; }
-a { color: #1f5c57; }
-main { max-width: 1100px; margin: 0 auto; padding: 1.5rem; }
 
-header { background: #12403c; }
-nav { max-width: 1100px; margin: 0 auto; padding: 0.75rem 1.5rem; display: flex; align-items: center; gap: 2rem; }
-nav .logo { color: #fff; font-weight: 700; }
+body {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--neige);
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.08), transparent 40%),
+    linear-gradient(180deg, var(--vert-fonce), var(--vert) 60%, var(--vert-fonce));
+  background-attachment: fixed;
+}
+
+/* Neige qui tombe : trois couches de flocons en degrade radial */
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: -100% 0 0 0;
+  pointer-events: none;
+  z-index: 10;
+  background-image:
+    radial-gradient(3px 3px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 30% 60%, #fff 50%, transparent 51%),
+    radial-gradient(4px 4px at 50% 30%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 70% 80%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 85% 40%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 95% 10%, #fff 50%, transparent 51%);
+  background-size: 300px 300px;
+  animation: neige 12s linear infinite;
+  opacity: 0.8;
+}
+body::after {
+  background-size: 200px 200px;
+  animation-duration: 8s;
+  opacity: 0.5;
+}
+@keyframes neige {
+  to { transform: translateY(50%); }
+}
+
+a { color: var(--or); }
+
+h1, h2 { font-family: var(--titre); }
+h1 {
+  font-size: 3rem;
+  color: var(--neige);
+  text-shadow: 3px 3px 0 var(--rouge), 0 0 18px rgba(245, 197, 66, 0.6);
+  margin: 0.5rem 0 1rem;
+}
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Barre de navigation : rouge avec bordure sucre d'orge */
+header {
+  background: var(--rouge);
+  border-bottom: 10px solid transparent;
+  border-image: repeating-linear-gradient(45deg, var(--rouge-fonce) 0 12px, var(--neige) 12px 24px) 10;
+  position: relative;
+}
+
+/* Guirlande lumineuse sous la barre */
+header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  height: 14px;
+  background:
+    radial-gradient(circle, var(--or) 4px, transparent 5px) 0 0 / 60px 14px,
+    radial-gradient(circle, #ff3b3b 4px, transparent 5px) 20px 0 / 60px 14px,
+    radial-gradient(circle, #3bff7a 4px, transparent 5px) 40px 0 / 60px 14px;
+  animation: clignote 1.2s steps(2) infinite;
+}
+@keyframes clignote {
+  50% { filter: brightness(0.4); }
+}
+
+nav {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+nav .logo {
+  font-family: var(--titre);
+  font-size: 1.8rem;
+  color: var(--or);
+  text-shadow: 2px 2px 0 var(--rouge-fonce);
+}
+nav .logo::before { content: '\2605  '; } /* etoile du sapin */
 nav ul { list-style: none; display: flex; gap: 1rem; margin: 0; padding: 0; }
-nav a { color: #cfe3e0; text-decoration: none; padding: 0.25rem 0.5rem; border-radius: 4px; }
-nav a.active { color: #12403c; background: #fff; font-weight: 600; }
-nav a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+nav a {
+  color: var(--neige);
+  text-decoration: none;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+nav a.active {
+  color: var(--rouge);
+  background: var(--neige);
+  box-shadow: 0 0 0 3px var(--or);
+}
+nav a:focus-visible { outline: 3px solid var(--or); outline-offset: 2px; }
 
-.filters { display: grid; grid-template-columns: auto 1fr; gap: 0.5rem 1rem; max-width: 500px; margin-bottom: 1rem; align-items: center; }
-.filters input, .filters select { padding: 0.4rem; font: inherit; }
+/* Formulaire facon etiquette de cadeau */
+.filters {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.6rem 1rem;
+  max-width: 520px;
+  margin-bottom: 1rem;
+  align-items: center;
+  background: var(--neige);
+  color: var(--rouge-fonce);
+  padding: 1rem 1.25rem;
+  border: 3px dashed var(--rouge);
+  border-radius: 12px;
+  font-weight: 700;
+}
+.filters input,
+.filters select {
+  padding: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+  border: 2px solid var(--vert);
+  border-radius: 6px;
+}
+.filters input:focus-visible,
+.filters select:focus-visible { outline: 3px solid var(--or); }
 
-.grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-.card a { display: block; background: #fff; border-radius: 6px; overflow: hidden; text-decoration: none; color: inherit; height: 100%; }
-.card a:hover, .card a:focus-visible { outline: 2px solid #1f5c57; }
+/* Cartes facon paquet cadeau : ruban croise sur l'affiche et noeud au croisement */
+.grid {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+}
+.card a {
+  display: block;
+  background: var(--neige);
+  border-radius: 8px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--vert-fonce);
+  height: 100%;
+  border: 4px solid var(--rouge);
+  box-shadow: 0 6px 0 var(--rouge-fonce);
+  transition: transform 0.2s;
+}
+.card a:hover,
+.card a:focus-visible {
+  transform: rotate(-2deg) scale(1.03);
+  outline: 3px solid var(--or);
+}
 .card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
-.card h2 { font-size: 1rem; margin: 0.5rem; }
-.card p { font-size: 0.85rem; margin: 0 0.5rem 0.75rem; color: #4a5c5a; }
 
-.detail img { width: 100%; border-radius: 6px; margin: 1rem 0; }
+.gift { position: relative; display: block; }
+/* Ruban : bande rouge bordee de deux liserés dores */
+.gift::before,
+.gift::after {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.5);
+}
+.gift::before { top: 0; bottom: 0; left: 50%; width: 20px; margin-left: -10px; }
+.gift::after {
+  left: 0;
+  right: 0;
+  top: 32%;
+  height: 20px;
+  margin-top: -10px;
+  background: linear-gradient(180deg, var(--or) 0 2px, var(--rouge) 2px calc(100% - 2px), var(--or) calc(100% - 2px));
+}
+
+.bow {
+  position: absolute;
+  left: 50%;
+  top: 32%;
+  z-index: 2;
+}
+/* Deux boucles inclinees de part et d'autre du noeud */
+.bow::before,
+.bow::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  width: 44px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, var(--rouge-fonce) 0 30%, var(--rouge) 32%);
+  border: 2px solid var(--or);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.5);
+}
+.bow::before { right: 4px; transform: rotate(-20deg); border-radius: 60% 40% 40% 60% / 50%; }
+.bow::after { left: 4px; transform: rotate(20deg); border-radius: 40% 60% 60% 40% / 50%; }
+
+.knot {
+  position: absolute;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 6px;
+  background: radial-gradient(circle at 35% 35%, #e0303f, var(--rouge-fonce));
+  border: 2px solid var(--or);
+}
+/* Pans du ruban qui pendent sous le noeud, coupes en queue d'aronde */
+.knot::before,
+.knot::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  width: 14px;
+  height: 38px;
+  background: var(--rouge);
+  border-left: 2px solid var(--or);
+  border-right: 2px solid var(--or);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  z-index: -1;
+}
+.knot::before { left: -4px; transform: rotate(18deg); transform-origin: top; }
+.knot::after { right: -4px; transform: rotate(-18deg); transform-origin: top; }
+
+.card h2 { font-size: 1.3rem; margin: 0.5rem; color: var(--rouge); }
+.card p { font-size: 0.85rem; margin: 0 0.5rem 0.75rem; color: var(--vert); }
+
+/* Fiche detail : carte de voeux */
+.detail {
+  background: var(--neige);
+  color: var(--vert-fonce);
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 6px double var(--or);
+  box-shadow: 0 0 0 6px var(--rouge);
+}
+.detail a { color: var(--rouge); font-weight: 700; }
+.detail h1 { color: var(--rouge); text-shadow: 2px 2px 0 var(--or); }
+.detail img { width: 100%; border-radius: 6px; margin: 1rem 0; border: 4px solid var(--vert); }
 .detail dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 1rem; }
-.detail dt { font-weight: 600; }
+.detail dt { font-weight: 700; color: var(--rouge); }
 .detail dd { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, header::after { animation: none; }
+  .card a { transition: none; }
+}
